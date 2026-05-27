@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-brand-navy: #1B3C5E;
+  --color-brand-steel: #3D7AB3;
+  --color-brand-frost: #A8D0E6;
+
+  /* Surfaces */
+  --color-canvas: #FFFFFF;
+  --color-canvas-soft: #F4F7FB;
+  --color-dark: #0F1419;
+  --color-dark-elev: #1A1F25;
+
+  /* Hairlines */
+  --color-hairline: #E3E8EE;
+  --color-hairline-dark: #243038;
+
+  /* Text */
+  --color-ink: #0B1220;
+  --color-ink-2: #3A4759;
+  --color-ink-mute: #6B7A8F;
+  --color-ink-on-dark: #FFFFFF;
+  --color-ink-on-dark-mute: #A8B5C6;
+
+  /* Accent (sparing) */
+  --color-warm: #F5C84B;
+  --color-wa: #25D366;
+
+  /* Fonts */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  /* Radii */
+  --radius-btn: 4px;
+  --radius-card: 12px;
+  --radius-card-lg: 16px;
+
+  /* Easing */
+  --ease-tesla: cubic-bezier(0.5, 0, 0, 0.75);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--color-brand-frost);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .font-mono-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-ink-mute);
+  }
+  .font-mono-eyebrow-dark {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-ink-on-dark-mute);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .display-hero {
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .display-xl {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .display-lg {
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.6s var(--ease-tesla), transform 0.6s var(--ease-tesla);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero video sizing */
+.hero-video {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Custom focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-brand-frost);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-x 40s linear infinite;
+  will-change: transform;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Vertical text rail */
+.vertical-rail {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.4em;
+}
+
+/* Hero number stamp */
+.hero-stamp {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
